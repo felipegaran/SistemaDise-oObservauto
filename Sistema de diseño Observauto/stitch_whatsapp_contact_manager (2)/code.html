@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+
+<html class="light" lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                "on-tertiary-container": "#503d00",
+                "on-tertiary-fixed-variant": "#594400",
+                "on-error-container": "#93000a",
+                "error-container": "#ffdad6",
+                "on-primary-fixed-variant": "#27467b",
+                "on-tertiary": "#ffffff",
+                "outline-variant": "#c4c6d1",
+                "inverse-surface": "#283044",
+                "tertiary-container": "#d3a600",
+                "outline": "#747780",
+                "on-secondary": "#ffffff",
+                "surface-container-lowest": "#ffffff",
+                "on-primary-container": "#8ba8e4",
+                "inverse-primary": "#acc7ff",
+                "primary-container": "#1b3c71",
+                "error": "#ba1a1a",
+                "surface-variant": "#dae2fd",
+                "surface": "#faf8ff",
+                "on-primary": "#ffffff",
+                "secondary-container": "#dd3020",
+                "surface-dim": "#d2d9f4",
+                "secondary-fixed-dim": "#ffb4a8",
+                "tertiary": "#755b00",
+                "secondary-fixed": "#ffdad4",
+                "on-secondary-fixed-variant": "#930100",
+                "on-tertiary-fixed": "#241a00",
+                "inverse-on-surface": "#eef0ff",
+                "tertiary-fixed-dim": "#f1c02b",
+                "on-secondary-container": "#fffbff",
+                "primary-fixed-dim": "#acc7ff",
+                "surface-bright": "#faf8ff",
+                "on-surface-variant": "#43474f",
+                "on-background": "#131b2e",
+                "primary-fixed": "#d7e2ff",
+                "primary": "#002657",
+                "surface-container-high": "#e2e7ff",
+                "background": "#faf8ff",
+                "surface-tint": "#405e95",
+                "surface-container-low": "#f2f3ff",
+                "secondary": "#b91007",
+                "on-surface": "#131b2e",
+                "tertiary-fixed": "#ffdf91",
+                "on-secondary-fixed": "#410000",
+                "surface-container-highest": "#dae2fd",
+                "surface-container": "#eaedff",
+                "on-primary-fixed": "#001a40",
+                "on-error": "#ffffff"
+            },
+            "fontFamily": {
+                "headline": ["Plus Jakarta Sans"],
+                "display": ["Plus Jakarta Sans"],
+                "body": ["Inter"],
+                "label": ["Inter"]
+            }
+          }
+        }
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+        }
+        .ghost-border {
+            border: 1px solid rgba(196, 198, 209, 0.15);
+        }
+    </style>
+</head>
+<body class="bg-background font-body text-on-surface">
+<!-- TopNavBar -->
+<header class="bg-white/70 dark:bg-slate-900/70 backdrop-blur-lg shadow-xl shadow-blue-900/5 docked full-width top-0 z-50 fixed w-full">
+<div class="flex justify-between items-center w-full px-8 py-4 max-w-screen-2xl mx-auto">
+<div class="flex items-center gap-8">
+<span class="text-xl font-bold tracking-tighter text-blue-900 dark:text-white">Observauto</span>
+<nav class="hidden md:flex gap-6">
+<a class="text-slate-500 dark:text-slate-400 hover:text-blue-800 dark:hover:text-blue-200 transition-colors font-['Plus_Jakarta_Sans'] font-medium text-sm tracking-tight" href="#">Dashboard</a>
+<a class="text-slate-500 dark:text-slate-400 hover:text-blue-800 dark:hover:text-blue-200 transition-colors font-['Plus_Jakarta_Sans'] font-medium text-sm tracking-tight" href="#">Inventory</a>
+<a class="text-slate-500 dark:text-slate-400 hover:text-blue-800 dark:hover:text-blue-200 transition-colors font-['Plus_Jakarta_Sans'] font-medium text-sm tracking-tight" href="#">Analytics</a>
+<a class="text-blue-900 dark:text-white font-bold border-b-2 border-blue-900 dark:border-blue-400 pb-1 font-['Plus_Jakarta_Sans'] text-sm tracking-tight" href="#">Reports</a>
+</nav>
+</div>
+<div class="flex items-center gap-4 flex-1 justify-end max-w-xl">
+<!-- Global Search Bar with Active State -->
+<div class="relative w-full max-w-sm group">
+<div class="flex items-center bg-surface-container-highest px-4 py-2.5 rounded-xl transition-all duration-300 ring-2 ring-surface-tint/40">
+<span class="material-symbols-outlined text-on-surface-variant mr-3 text-lg" data-icon="search">search</span>
+<input class="bg-transparent border-none focus:ring-0 w-full text-sm font-medium placeholder-on-surface-variant/50 text-on-surface" placeholder="Search Design System..." type="text" value="Guidelines"/>
+<span class="material-symbols-outlined text-on-surface-variant text-sm cursor-pointer" data-icon="close">close</span>
+</div>
+<!-- Glassmorphic Search Results Overlay -->
+<div class="absolute top-full left-0 right-0 mt-3 glass-panel rounded-2xl shadow-2xl shadow-primary/10 overflow-hidden ghost-border z-[60]">
+<div class="p-2">
+<div class="px-4 py-2 text-[10px] font-bold tracking-widest text-on-surface-variant/60 uppercase">Documentation</div>
+<!-- Result Item 1 -->
+<div class="flex items-center gap-4 p-3 rounded-xl hover:bg-white/50 transition-all duration-200 cursor-pointer group/item">
+<div class="w-10 h-10 rounded-lg bg-primary-container flex items-center justify-center text-on-primary-container">
+<span class="material-symbols-outlined" data-icon="menu_book">menu_book</span>
+</div>
+<div class="flex-1">
+<h4 class="text-sm font-semibold text-primary">Typography Guidelines</h4>
+<p class="text-xs text-on-surface-variant">Editorial Authority &amp; Hierarchy</p>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant opacity-0 group-hover/item:opacity-100 transition-opacity" data-icon="chevron_right">chevron_right</span>
+</div>
+<!-- Result Item 2 -->
+<div class="flex items-center gap-4 p-3 rounded-xl hover:bg-white/50 transition-all duration-200 cursor-pointer group/item">
+<div class="w-10 h-10 rounded-lg bg-surface-variant flex items-center justify-center text-primary">
+<span class="material-symbols-outlined" data-icon="palette">palette</span>
+</div>
+<div class="flex-1">
+<h4 class="text-sm font-semibold text-primary">Primary Color Blue</h4>
+<p class="text-xs text-on-surface-variant">Token: #002657 Atmospheric Blue</p>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant opacity-0 group-hover/item:opacity-100 transition-opacity" data-icon="chevron_right">chevron_right</span>
+</div>
+<div class="px-4 py-2 mt-2 text-[10px] font-bold tracking-widest text-on-surface-variant/60 uppercase">Components</div>
+<!-- Result Item 3 -->
+<div class="flex items-center gap-4 p-3 rounded-xl hover:bg-white/50 transition-all duration-200 cursor-pointer group/item">
+<div class="w-10 h-10 rounded-lg bg-secondary-container/10 flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined" data-icon="smart_button">smart_button</span>
+</div>
+<div class="flex-1">
+<h4 class="text-sm font-semibold text-primary">Button Components</h4>
+<p class="text-xs text-on-surface-variant">Primary, Secondary, and Tertiary states</p>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant opacity-0 group-hover/item:opacity-100 transition-opacity" data-icon="chevron_right">chevron_right</span>
+</div>
+</div>
+<div class="bg-surface-container-low/50 px-5 py-3 flex justify-between items-center border-t border-white/20">
+<span class="text-[11px] text-on-surface-variant flex items-center gap-1">
+<span class="bg-white px-1.5 py-0.5 rounded border border-outline-variant/30 font-mono shadow-sm">ESC</span> to close
+                            </span>
+<span class="text-[11px] text-primary font-bold flex items-center gap-1">
+                                View All Results <span class="material-symbols-outlined text-xs" data-icon="arrow_forward">arrow_forward</span>
+</span>
+</div>
+</div>
+</div>
+<div class="flex gap-4 ml-2">
+<button class="material-symbols-outlined text-slate-500 hover:bg-slate-50/80 p-2 rounded-full transition-all" data-icon="notifications">notifications</button>
+<button class="material-symbols-outlined text-slate-500 hover:bg-slate-50/80 p-2 rounded-full transition-all" data-icon="settings">settings</button>
+<img alt="User profile" class="w-8 h-8 rounded-full border border-outline-variant/20 shadow-sm object-cover" data-alt="Close-up portrait of a professional man in a dark blue sweater with clean studio lighting and soft blue background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBrO6jHy3zOxhVqbFR9k6JbWr3WZChR4UvBG3f6eFF1eorxlhKLjZ05kElWsL0Ros9GyH7GTzXdEwtUZ6AK7OlZHzeX7dNvoB_7lW_Q7dkiVrhM1VRB3ArR75CqSnwuaxJYvhqVq5h4pTfDws56rzcUzmH0dsqSqAJ36orep4IR28PRrgn5iVXDrgdl6jfkuJKjx5JtM3ESgsbq_FMmCTviDtV5HivU_PpNUBGVrPIh3YFhMAOYK9o0My0KiDNMpRzwBQ7kvh7seA8"/>
+</div>
+</div>
+</div>
+</header>
+<!-- SideNavBar -->
+<aside class="fixed left-0 top-0 h-full w-72 z-40 bg-slate-50/80 dark:bg-slate-950/80 backdrop-blur-2xl flat no-border tonal-elevation pt-24 hidden lg:block">
+<div class="flex flex-col h-full p-6 space-y-2">
+<div class="mb-8 px-2">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 bg-primary rounded-xl flex items-center justify-center">
+<span class="material-symbols-outlined text-white" data-icon="auto_awesome">auto_awesome</span>
+</div>
+<div>
+<h2 class="font-['Plus_Jakarta_Sans'] font-extrabold text-blue-900 dark:text-blue-400 text-lg leading-tight">Observauto</h2>
+<p class="text-[10px] font-bold uppercase tracking-widest text-on-surface-variant/60">Enterprise Fleet</p>
+</div>
+</div>
+</div>
+<nav class="space-y-1">
+<a class="flex items-center gap-3 px-4 py-3 text-slate-500 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800/50 rounded-xl transition-all duration-200 group" href="#">
+<span class="material-symbols-outlined" data-icon="directions_car">directions_car</span>
+<span class="font-['Inter'] text-sm font-medium">Fleet Overview</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-500 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800/50 rounded-xl transition-all duration-200 group" href="#">
+<span class="material-symbols-outlined" data-icon="location_on">location_on</span>
+<span class="font-['Inter'] text-sm font-medium">Asset Tracking</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 bg-white dark:bg-blue-900/40 text-blue-900 dark:text-blue-100 shadow-sm rounded-xl" href="#">
+<span class="material-symbols-outlined" data-icon="build" style="font-variation-settings: 'FILL' 1;">build</span>
+<span class="font-['Inter'] text-sm font-medium">Maintenance</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-500 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800/50 rounded-xl transition-all duration-200 group" href="#">
+<span class="material-symbols-outlined" data-icon="verified_user">verified_user</span>
+<span class="font-['Inter'] text-sm font-medium">Compliance</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-500 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800/50 rounded-xl transition-all duration-200 group" href="#">
+<span class="material-symbols-outlined" data-icon="description">description</span>
+<span class="font-['Inter'] text-sm font-medium">Documentation</span>
+</a>
+</nav>
+<div class="pt-8">
+<button class="w-full flex items-center justify-center gap-2 bg-gradient-to-r from-primary to-primary-container text-white py-3.5 px-4 rounded-xl font-bold text-sm shadow-lg shadow-primary/20 hover:scale-[1.02] transition-transform">
+<span class="material-symbols-outlined text-lg" data-icon="add_circle">add_circle</span>
+                    Add New Asset
+                </button>
+</div>
+<div class="mt-auto pt-6 space-y-1">
+<a class="flex items-center gap-3 px-4 py-3 text-slate-500 dark:text-slate-400 hover:bg-slate-100 rounded-xl transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="help">help</span>
+<span class="font-['Inter'] text-sm font-medium">Help Center</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-secondary hover:bg-secondary/5 rounded-xl transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="logout">logout</span>
+<span class="font-['Inter'] text-sm font-medium">Logout</span>
+</a>
+</div>
+</div>
+</aside>
+<!-- Main Content Canvas -->
+<main class="lg:ml-72 pt-28 px-8 pb-12 max-w-7xl mx-auto">
+<header class="mb-12">
+<h1 class="text-display-lg font-headline font-extrabold text-primary tracking-tighter leading-tight mb-2">Sistema de Diseño <span class="text-primary-container/60">Observauto</span></h1>
+<p class="text-on-surface-variant max-w-2xl font-body text-lg leading-relaxed">Atmospheric Precision: Documentation for our premium digital environment and high-tech UI components.</p>
+</header>
+<!-- Bento Grid for Design System Categories -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+<!-- Large Hero Card -->
+<div class="md:col-span-2 relative group overflow-hidden rounded-[2rem] bg-surface-container-low p-10 min-h-[400px] flex flex-col justify-between">
+<div class="absolute inset-0 z-0 overflow-hidden">
+<div class="w-full h-full bg-gradient-to-br from-blue-900/10 to-transparent"></div>
+<img alt="High tech design" class="w-full h-full object-cover opacity-20 scale-105 group-hover:scale-100 transition-transform duration-700" data-alt="Macro shot of advanced microchip circuitry glowing with soft cyan and deep blue neon light in a high-tech laboratory setting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCsOhZYd5Xz7NwOUjYfcuiEXHtRngiSx9io9oBGkwRsNIAFo4VsExh9KuC9WT3ezV9eK1IuZBq2PfQYJpDdo2-1ZJBFnxdoLNkcKt12WiWJSPmKmn6rg1oYgOeH5DVFNjdebXZCAPX6t5GyKS-BYcS1Y-WlxHOcMbrghw_6AHmFelSsXS3phhh8ZZnTbGsgqGhW8-aGzvfD59JT_SnAIgxsCDOyl5gvnxi0h5YxAs2bx-j4dzu154CxmG_F3fSXs8_LoH258qReCtY"/>
+</div>
+<div class="relative z-10">
+<span class="bg-primary text-white text-[10px] font-bold px-3 py-1 rounded-full uppercase tracking-widest mb-6 inline-block">Core Principles</span>
+<h2 class="text-4xl font-headline font-bold text-primary mt-4 max-w-md">The "No-Line" Philosophy of Design</h2>
+</div>
+<div class="relative z-10 flex items-center gap-4">
+<button class="bg-white text-primary px-6 py-3 rounded-xl font-bold shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300">Explore Patterns</button>
+<span class="text-on-surface-variant font-medium text-sm">Read the Whitepaper</span>
+</div>
+</div>
+<!-- Side Card 1 -->
+<div class="bg-surface-container-highest rounded-[2rem] p-8 flex flex-col justify-between">
+<div>
+<div class="w-12 h-12 rounded-2xl bg-white flex items-center justify-center mb-6 shadow-sm">
+<span class="material-symbols-outlined text-primary" data-icon="palette">palette</span>
+</div>
+<h3 class="text-xl font-headline font-bold text-primary mb-3">Tonal Architecture</h3>
+<p class="text-sm text-on-surface-variant leading-relaxed">Learn about our surface hierarchy and atmospheric depth layers.</p>
+</div>
+<div class="flex flex-wrap gap-2 mt-6">
+<div class="w-8 h-8 rounded-full bg-primary ring-2 ring-white"></div>
+<div class="w-8 h-8 rounded-full bg-primary-container ring-2 ring-white"></div>
+<div class="w-8 h-8 rounded-full bg-surface-variant ring-2 ring-white"></div>
+<div class="w-8 h-8 rounded-full bg-secondary ring-2 ring-white"></div>
+</div>
+</div>
+<!-- Small Detail Card 1 -->
+<div class="glass-panel ghost-border rounded-[2rem] p-8">
+<div class="flex items-center justify-between mb-4">
+<span class="material-symbols-outlined text-primary" data-icon="font_download">font_download</span>
+<span class="text-[10px] font-bold text-on-surface-variant/40 tracking-widest">TYPE</span>
+</div>
+<h4 class="text-lg font-headline font-bold text-primary mb-2">Typography</h4>
+<div class="space-y-3">
+<div class="flex items-end gap-2">
+<span class="text-2xl font-headline font-extrabold text-primary">Aa</span>
+<span class="text-[10px] font-bold text-on-surface-variant">JAKARTA SANS</span>
+</div>
+<div class="flex items-end gap-2">
+<span class="text-xl font-body font-medium text-on-surface">Bb</span>
+<span class="text-[10px] font-bold text-on-surface-variant">INTER</span>
+</div>
+</div>
+</div>
+<!-- Small Detail Card 2 -->
+<div class="bg-surface-container-low rounded-[2rem] p-8 flex flex-col justify-between">
+<div>
+<span class="material-symbols-outlined text-primary mb-4" data-icon="layers">layers</span>
+<h4 class="text-lg font-headline font-bold text-primary mb-2">Elevation</h4>
+</div>
+<p class="text-xs text-on-surface-variant mb-4">Depth through tonal layering rather than shadows.</p>
+<div class="space-y-2">
+<div class="h-2 bg-white rounded-full w-full"></div>
+<div class="h-2 bg-surface-container-high rounded-full w-3/4"></div>
+<div class="h-2 bg-surface-container-highest rounded-full w-1/2"></div>
+</div>
+</div>
+<!-- Small Detail Card 3 -->
+<div class="bg-primary text-white rounded-[2rem] p-8 flex flex-col justify-between shadow-2xl shadow-primary/30">
+<div class="flex justify-between items-start">
+<span class="material-symbols-outlined text-secondary" data-icon="warning" style="font-variation-settings: 'FILL' 1;">warning</span>
+<div class="text-right">
+<p class="text-[10px] font-bold opacity-60">CRITICAL</p>
+<p class="text-sm font-bold">The No-Black Rule</p>
+</div>
+</div>
+<p class="text-xs opacity-80 mt-4 leading-relaxed">Pure black (#000000) is forbidden. Use On-Surface (#131B2E) for tonal harmony.</p>
+</div>
+</div>
+<!-- Section Navigation -->
+<section class="mt-16">
+<div class="flex items-center justify-between mb-8">
+<h3 class="text-2xl font-headline font-bold text-primary">Library Sections</h3>
+<div class="flex gap-2">
+<button class="p-2 rounded-full border border-outline-variant/30 hover:bg-surface-container-high transition-colors"><span class="material-symbols-outlined" data-icon="arrow_back">arrow_back</span></button>
+<button class="p-2 rounded-full border border-outline-variant/30 hover:bg-surface-container-high transition-colors"><span class="material-symbols-outlined" data-icon="arrow_forward">arrow_forward</span></button>
+</div>
+</div>
+<div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+<div class="p-6 rounded-2xl bg-white shadow-sm border border-outline-variant/10 hover:shadow-xl transition-all duration-300 cursor-pointer">
+<div class="w-10 h-10 rounded-xl bg-blue-50 flex items-center justify-center text-primary mb-4">
+<span class="material-symbols-outlined" data-icon="grid_view">grid_view</span>
+</div>
+<span class="font-bold text-sm block">Components</span>
+<span class="text-xs text-on-surface-variant">142 Items</span>
+</div>
+<div class="p-6 rounded-2xl bg-white shadow-sm border border-outline-variant/10 hover:shadow-xl transition-all duration-300 cursor-pointer">
+<div class="w-10 h-10 rounded-xl bg-green-50 flex items-center justify-center text-green-700 mb-4">
+<span class="material-symbols-outlined" data-icon="token">token</span>
+</div>
+<span class="font-bold text-sm block">Visual Tokens</span>
+<span class="text-xs text-on-surface-variant">56 Tokens</span>
+</div>
+<div class="p-6 rounded-2xl bg-white shadow-sm border border-outline-variant/10 hover:shadow-xl transition-all duration-300 cursor-pointer">
+<div class="w-10 h-10 rounded-xl bg-purple-50 flex items-center justify-center text-purple-700 mb-4">
+<span class="material-symbols-outlined" data-icon="ad_units">ad_units</span>
+</div>
+<span class="font-bold text-sm block">Device Frames</span>
+<span class="text-xs text-on-surface-variant">12 Sizes</span>
+</div>
+<div class="p-6 rounded-2xl bg-white shadow-sm border border-outline-variant/10 hover:shadow-xl transition-all duration-300 cursor-pointer">
+<div class="w-10 h-10 rounded-xl bg-red-50 flex items-center justify-center text-secondary mb-4">
+<span class="material-symbols-outlined" data-icon="verified">verified</span>
+</div>
+<span class="font-bold text-sm block">Standards</span>
+<span class="text-xs text-on-surface-variant">8 Guides</span>
+</div>
+</div>
+</section>
+</main>
+<!-- Bottom Navigation for Mobile -->
+<nav class="fixed bottom-0 left-0 right-0 bg-white/80 backdrop-blur-xl md:hidden z-50 flex justify-around items-center py-4 px-6 border-t border-outline-variant/10">
+<button class="flex flex-col items-center gap-1 text-primary">
+<span class="material-symbols-outlined" data-icon="dashboard" style="font-variation-settings: 'FILL' 1;">dashboard</span>
+<span class="text-[10px] font-bold">Dashboard</span>
+</button>
+<button class="flex flex-col items-center gap-1 text-slate-400">
+<span class="material-symbols-outlined" data-icon="inventory_2">inventory_2</span>
+<span class="text-[10px] font-bold">Inventory</span>
+</button>
+<button class="flex flex-col items-center gap-1 text-slate-400">
+<span class="material-symbols-outlined" data-icon="bar_chart">bar_chart</span>
+<span class="text-[10px] font-bold">Analytics</span>
+</button>
+<button class="flex flex-col items-center gap-1 text-slate-400">
+<span class="material-symbols-outlined" data-icon="description">description</span>
+<span class="text-[10px] font-bold">Reports</span>
+</button>
+</nav>
+</body></html>

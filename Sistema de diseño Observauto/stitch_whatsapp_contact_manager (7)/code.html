@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+
+<html class="light" lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Observauto - CRM &amp; Audiencias</title>
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<!-- Icons -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                "error": "#ba1a1a",
+                "on-primary-fixed": "#001a40",
+                "on-primary-fixed-variant": "#27467b",
+                "on-secondary-fixed-variant": "#3c475d",
+                "primary-fixed-dim": "#acc7ff",
+                "surface-container-lowest": "#ffffff",
+                "outline": "#747780",
+                "inverse-surface": "#2d3133",
+                "on-secondary-fixed": "#111b2f",
+                "on-surface": "#191c1e",
+                "on-tertiary-fixed": "#410000",
+                "surface-variant": "#e0e3e5",
+                "on-primary-container": "#8ba8e4",
+                "secondary-fixed-dim": "#bcc6e1",
+                "primary-fixed": "#d7e2ff",
+                "surface-container-highest": "#e0e3e5",
+                "on-secondary": "#ffffff",
+                "surface-container-high": "#e6e8ea",
+                "surface-tint": "#405e95",
+                "tertiary-fixed-dim": "#ffb4a8",
+                "on-surface-variant": "#43474f",
+                "tertiary": "#580100",
+                "outline-variant": "#c4c6d1",
+                "primary-container": "#1b3c71",
+                "surface-bright": "#f7f9fb",
+                "tertiary-fixed": "#ffdad4",
+                "surface-container": "#eceef0",
+                "inverse-on-surface": "#eff1f3",
+                "on-tertiary-fixed-variant": "#930100",
+                "on-secondary-container": "#5a647c",
+                "primary": "#002657",
+                "surface": "#f7f9fb",
+                "error-container": "#ffdad6",
+                "secondary": "#545e76",
+                "secondary-fixed": "#d8e2fe",
+                "on-background": "#191c1e",
+                "tertiary-container": "#810100",
+                "inverse-primary": "#acc7ff",
+                "on-error": "#ffffff",
+                "surface-dim": "#d8dadc",
+                "on-error-container": "#93000a",
+                "surface-container-low": "#f2f4f6",
+                "secondary-container": "#d8e2fe",
+                "on-tertiary-container": "#ff8572",
+                "on-tertiary": "#ffffff",
+                "on-primary": "#ffffff",
+                "background": "#f7f9fb"
+            },
+            "borderRadius": {
+                "DEFAULT": "0.25rem",
+                "lg": "0.5rem",
+                "xl": "0.75rem",
+                "full": "9999px"
+            },
+            "fontFamily": {
+                "headline": ["Plus Jakarta Sans"],
+                "body": ["Inter"],
+                "label": ["Inter"]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+      .material-symbols-outlined {
+        font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        vertical-align: middle;
+      }
+      .glass-nav {
+        background: rgba(255, 255, 255, 0.8);
+        backdrop-filter: blur(20px);
+      }
+      .tonal-transition-surface-container-low {
+        background-color: #f2f4f6;
+      }
+      .ambient-shadow {
+        box-shadow: 0px 12px 32px rgba(25, 28, 30, 0.06);
+      }
+    </style>
+</head>
+<body class="bg-surface font-body text-on-surface min-h-screen">
+<!-- TopNavBar -->
+<header class="fixed top-0 w-full z-50 glass-nav ambient-shadow">
+<nav class="flex justify-between items-center h-20 px-12 w-full max-w-screen-2xl mx-auto">
+<div class="text-2xl font-bold tracking-tight text-primary dark:text-blue-500 font-headline">
+                Observauto
+            </div>
+<div class="hidden md:flex items-center space-x-8">
+<a class="text-slate-500 dark:text-slate-400 font-medium hover:text-primary-container transition-colors" href="#">Dashboard</a>
+<a class="text-primary dark:text-blue-400 font-bold border-b-2 border-primary dark:border-blue-400 pb-1" href="#">Contacts</a>
+<a class="text-slate-500 dark:text-slate-400 font-medium hover:text-primary-container transition-colors" href="#">Messages</a>
+</div>
+<div class="flex items-center space-x-4">
+<button class="p-2 text-on-surface-variant hover:bg-surface-container rounded-full transition-all active:opacity-80">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+</button>
+<div class="w-10 h-10 rounded-full overflow-hidden bg-surface-container-highest">
+<img alt="User profile" class="w-full h-full object-cover" data-alt="Professional headshot of a smiling business executive in a modern office environment with soft natural lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDQfDsi_tosMuRZaV_uGCBw7OFpnID2JnsAidVwKGgogunaG4abRAl6fodw1uQ0477k6Yh5ipDyzjsuNBX_sslWB-uh2Lw9O9qzvpIM0UjJqpdBjS6KJd3XNFXSgnQ1i0CEyfxAxbg-ULZoUxfJTrJWMVgEeG-bkODK2t8Luw1zEuNHnaWseo-kD_tinwj0wUIrjgHQ9xEjBp1nk-6GTetBn2-76leaFE9vNH_tQzi5BvYWKmwacicQkIGk7Ug7ZLQ9fDZW1Pk8Y-g"/>
+</div>
+</div>
+</nav>
+</header>
+<!-- Sub-Header / TopAppBar -->
+<div class="w-full relative mt-20 tonal-transition-surface-container-low">
+<div class="flex items-center justify-between px-12 py-6 w-full max-w-screen-2xl mx-auto">
+<div class="flex items-center space-x-4">
+<span class="material-symbols-outlined text-primary" data-icon="search">search</span>
+<h1 class="text-[1.75rem] font-headline font-bold text-primary">Omni-Buscador</h1>
+</div>
+<div class="flex space-x-3">
+<button class="px-6 py-2.5 rounded-xl border border-outline-variant/20 text-on-surface-variant font-medium hover:bg-white/50 transition-all label-sm">
+                    Imprimir
+                </button>
+<button class="px-6 py-2.5 rounded-xl bg-gradient-to-r from-primary to-primary-container text-on-primary font-semibold shadow-lg hover:opacity-90 transition-all label-sm">
+                    Programar
+                </button>
+</div>
+</div>
+</div>
+<!-- Main Content Grid -->
+<main class="max-w-screen-2xl mx-auto px-12 py-10">
+<div class="grid grid-cols-12 gap-8">
+<!-- Left Sidebar CRM Panel -->
+<aside class="col-span-12 lg:col-span-4 xl:col-span-3 space-y-6">
+<!-- Title Section -->
+<div class="mb-8">
+<h2 class="text-label-sm font-bold tracking-widest text-on-surface-variant/70 uppercase mb-2">Sección Activa</h2>
+<h3 class="text-2xl font-headline font-extrabold text-primary tracking-tight">CRM &amp; AUDIENCIAS</h3>
+</div>
+<!-- Bento-style Control Card -->
+<div class="bg-surface-container-lowest rounded-[1.5rem] p-6 ambient-shadow space-y-8">
+<!-- Search Field -->
+<div class="space-y-3">
+<label class="block text-xs font-bold text-on-surface-variant/80 tracking-wide uppercase px-1">BUSCADOR INTELIGENTE</label>
+<div class="relative group">
+<span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-outline-variant" data-icon="search">search</span>
+<input class="w-full bg-surface-container-low border-none rounded-lg py-4 pl-12 pr-4 text-sm focus:ring-2 focus:ring-primary/20 focus:bg-white transition-all placeholder:text-outline" placeholder="Buscar contactos o grupos..." type="text"/>
+</div>
+</div>
+<!-- Groups List -->
+<div class="space-y-4">
+<div class="flex justify-between items-center px-1">
+<label class="block text-xs font-bold text-on-surface-variant/80 tracking-wide uppercase">GRUPOS DE DIFUSIÓN</label>
+<span class="text-[10px] bg-secondary-container text-on-secondary-container px-2 py-0.5 rounded-full font-bold">12 ACTIVOS</span>
+</div>
+<div class="space-y-2">
+<!-- Group Item -->
+<div class="group flex items-center justify-between p-4 bg-surface rounded-xl hover:bg-surface-container-low transition-all cursor-pointer">
+<div class="flex items-center space-x-3">
+<div class="w-8 h-8 rounded-lg bg-primary/10 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[18px]" data-icon="group">group</span>
+</div>
+<span class="font-semibold text-sm">Clientes VIP 2024</span>
+</div>
+<div class="flex space-x-1 opacity-0 group-hover:opacity-100 transition-opacity">
+<button class="p-1.5 hover:text-primary-container"><span class="material-symbols-outlined text-[18px]" data-icon="edit">edit</span></button>
+<button class="p-1.5 hover:text-tertiary-container"><span class="material-symbols-outlined text-[18px]" data-icon="delete">delete</span></button>
+</div>
+</div>
+<div class="group flex items-center justify-between p-4 bg-surface rounded-xl hover:bg-surface-container-low transition-all cursor-pointer">
+<div class="flex items-center space-x-3">
+<div class="w-8 h-8 rounded-lg bg-primary/10 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[18px]" data-icon="campaign">campaign</span>
+</div>
+<span class="font-semibold text-sm">Leads Inmobiliarios</span>
+</div>
+<div class="flex space-x-1 opacity-0 group-hover:opacity-100 transition-opacity">
+<button class="p-1.5 hover:text-primary-container"><span class="material-symbols-outlined text-[18px]" data-icon="edit">edit</span></button>
+<button class="p-1.5 hover:text-tertiary-container"><span class="material-symbols-outlined text-[18px]" data-icon="delete">delete</span></button>
+</div>
+</div>
+</div>
+</div>
+<!-- Sync Section -->
+<div class="pt-6 border-t border-surface-container-high">
+<label class="block text-xs font-bold text-on-surface-variant/80 tracking-wide uppercase px-1 mb-4">DIRECTORIO DE CONTACTOS (GOOGLE CONTACTS)</label>
+<div class="bg-surface-container-low p-4 rounded-xl flex items-start space-x-4">
+<div class="mt-1">
+<span class="material-symbols-outlined text-blue-500" data-icon="sync" style="font-variation-settings: 'wght' 600;">sync</span>
+</div>
+<div>
+<p class="text-sm font-medium leading-tight mb-1">Sincronización Automática</p>
+<p class="text-[11px] text-on-surface-variant leading-relaxed">Tus contactos se actualizan en tiempo real desde tu cuenta de Google Business.</p>
+<button class="mt-3 text-xs font-bold text-primary hover:underline flex items-center">
+                                    FORZAR ACTUALIZACIÓN <span class="material-symbols-outlined text-[14px] ml-1" data-icon="chevron_right">chevron_right</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Creation Section -->
+<div class="pt-6">
+<label class="block text-xs font-bold text-on-surface-variant/80 tracking-wide uppercase px-1 mb-3">CREAR NUEVO GRUPO</label>
+<div class="flex space-x-2">
+<input class="flex-1 bg-surface-container-low border-none rounded-lg py-3 px-4 text-sm focus:ring-2 focus:ring-primary/20" placeholder="Nombre del grupo..." type="text"/>
+<button class="bg-primary text-on-primary px-5 rounded-lg font-bold text-xs tracking-widest hover:bg-primary-container transition-colors">
+                                SALVAR
+                            </button>
+</div>
+</div>
+</div>
+</aside>
+<!-- Main Dashboard Area (Asymmetric Layout) -->
+<div class="col-span-12 lg:col-span-8 xl:col-span-9 space-y-8">
+<!-- Welcome/Stats Header -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+<div class="md:col-span-2 bg-gradient-to-br from-primary to-primary-container rounded-[2rem] p-10 text-white relative overflow-hidden flex flex-col justify-between min-h-[320px]">
+<div class="relative z-10">
+<h2 class="text-4xl font-headline font-extrabold mb-4 leading-tight">Optimiza tu <br/>Comunicación</h2>
+<p class="text-white/80 max-w-sm text-lg">Segmenta tus audiencias y crea campañas personalizadas con un solo clic.</p>
+</div>
+<div class="relative z-10 flex space-x-4 mt-8">
+<button class="bg-white text-primary px-8 py-3 rounded-full font-bold shadow-xl hover:scale-105 transition-transform">Nuevo Contacto</button>
+<button class="bg-primary-container/50 border border-white/20 backdrop-blur-md text-white px-8 py-3 rounded-full font-bold hover:bg-white/10 transition-all">Ver Tutorial</button>
+</div>
+<!-- Abstract Background Decoration -->
+<div class="absolute -right-20 -bottom-20 w-80 h-80 bg-tertiary opacity-10 rounded-full blur-[80px]"></div>
+<div class="absolute right-10 top-10 w-40 h-40 bg-white/10 rounded-full blur-[40px]"></div>
+<div class="absolute right-0 bottom-0 p-12 opacity-20">
+<span class="material-symbols-outlined text-[160px]" data-icon="hub">hub</span>
+</div>
+</div>
+<div class="bg-white rounded-[2rem] p-8 ambient-shadow flex flex-col justify-center items-center text-center space-y-4">
+<div class="w-20 h-20 bg-tertiary/10 rounded-full flex items-center justify-center text-tertiary">
+<span class="material-symbols-outlined text-4xl" data-icon="groups">groups</span>
+</div>
+<div>
+<span class="text-4xl font-headline font-extrabold text-primary">2,842</span>
+<p class="text-sm font-bold text-on-surface-variant/60 tracking-widest uppercase">Contactos Totales</p>
+</div>
+<div class="w-full pt-4 border-t border-surface-container-low flex justify-around">
+<div>
+<span class="block text-lg font-bold text-green-600">+12%</span>
+<span class="text-[10px] font-bold text-on-surface-variant/50">ESTE MES</span>
+</div>
+<div>
+<span class="block text-lg font-bold text-primary">48</span>
+<span class="text-[10px] font-bold text-on-surface-variant/50">GRUPOS</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Content Grid (Recent Contacts) -->
+<div class="space-y-6">
+<div class="flex justify-between items-end px-4">
+<h3 class="text-xl font-headline font-bold text-primary">Últimos Contactos Añadidos</h3>
+<a class="text-sm font-bold text-primary hover:underline" href="#">Ver Directorio Completo</a>
+</div>
+<!-- Table-less Data Layout -->
+<div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
+<!-- Contact Card 1 -->
+<div class="bg-white p-6 rounded-2xl ambient-shadow flex items-center space-x-4 group hover:ring-2 hover:ring-primary/5 transition-all">
+<div class="w-14 h-14 rounded-xl bg-surface-container-low flex items-center justify-center overflow-hidden">
+<img alt="Contact Avatar" class="w-full h-full object-cover" data-alt="Portrait of a young creative professional with glasses in a bright studio setting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC0oaTdCkBC_qEU1PsQGGR7Vojz_B5s2F6RLzlbe9yOhCAoEm776TfSHV447RNWS5RXJQXKDgQ11J030at7ehUbri4hgiO74CHgRbxYkqjJ-WfzX9h7FvFw1-peGPzyvAUORnj3NaLG6lqrsssHQK_HLh-XFsOako6Wwr7WuocE5zeJwHUcBjpXLx7lRlXj-gjXBt04G2xHT0ID24zR95l4_HSdlUkY863n2UqsORfsJ6X0bg6KkHDpzOd6VWN8j0JKs3VF3mb_9uk"/>
+</div>
+<div class="flex-1">
+<h4 class="font-bold text-primary truncate">Alejandro Marín</h4>
+<p class="text-xs text-on-surface-variant mb-2">amarin.pro@gmail.com</p>
+<span class="inline-block px-2 py-0.5 bg-secondary-container text-on-secondary-container text-[10px] font-bold rounded">CLIENTE VIP</span>
+</div>
+<button class="p-2 text-outline-variant hover:text-primary transition-colors">
+<span class="material-symbols-outlined" data-icon="more_vert">more_vert</span>
+</button>
+</div>
+<!-- Contact Card 2 -->
+<div class="bg-white p-6 rounded-2xl ambient-shadow flex items-center space-x-4 group hover:ring-2 hover:ring-primary/5 transition-all">
+<div class="w-14 h-14 rounded-xl bg-surface-container-low flex items-center justify-center overflow-hidden">
+<img alt="Contact Avatar" class="w-full h-full object-cover" data-alt="Portrait of a sophisticated female executive in a professional navy blazer" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCAf6e92Zjl5L61aqkh58yHvFBXQEIWXxFwOziTzX89VePGlSnmRHJgtQUKPWS3dhqS5kPTcutlK1xavKlS0fKUYjSEQhkn2tbPPcHPEdKUwUphs0VdypzTyQC3EoT6f_dXk_5L-xsnkcRuaQfjMuH0V9Yh6LuHJt1gPLdNkXhKMwmMosn2IYtoMa1mM4S6zgK2m9OHfwmy6yFjJXjRjKG_OvghzMAVW3semL-c1eoqW4j1UZHETjY_MdMd_RU3Pay-9hOMPMxKqQw"/>
+</div>
+<div class="flex-1">
+<h4 class="font-bold text-primary truncate">Elena Rodriguez</h4>
+<p class="text-xs text-on-surface-variant mb-2">elena.rod@realty.es</p>
+<span class="inline-block px-2 py-0.5 bg-surface-container text-on-surface-variant text-[10px] font-bold rounded">INMOBILIARIA</span>
+</div>
+<button class="p-2 text-outline-variant hover:text-primary transition-colors">
+<span class="material-symbols-outlined" data-icon="more_vert">more_vert</span>
+</button>
+</div>
+<!-- Contact Card 3 -->
+<div class="bg-white p-6 rounded-2xl ambient-shadow flex items-center space-x-4 group hover:ring-2 hover:ring-primary/5 transition-all">
+<div class="w-14 h-14 rounded-xl bg-surface-container-low flex items-center justify-center overflow-hidden">
+<img alt="Contact Avatar" class="w-full h-full object-cover" data-alt="Close-up of a friendly customer service representative with a bright workspace background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCOxeCqGjfgLMTY81xJiygrgI7WTkE9_6Tv7E-zs1xpTsuFlq7F3Yf_wEGwX8Pw35MM_79_voEzOujKt3YuV4m7KEZRH_trNidKqjP6akrktcC51q9cziJ_ZOKYLwTjsBKxtsNfvdJi3FYSkOarhFPi5JAvcv1wm_lARMwIL2Uvs7N8ZeIm_ROqouMnYBEh8TwmghvOQYs2i3Vxd9m_DzIjbsgrVS54igQVExU9-hjWlK7bsLox1anQtek2qMwpmo26xCmMedoaQKI"/>
+</div>
+<div class="flex-1">
+<h4 class="font-bold text-primary truncate">Marcos Soto</h4>
+<p class="text-xs text-on-surface-variant mb-2">msoto@techcorp.com</p>
+<span class="inline-block px-2 py-0.5 bg-error-container text-on-error-container text-[10px] font-bold rounded">URGENTE</span>
+</div>
+<button class="p-2 text-outline-variant hover:text-primary transition-colors">
+<span class="material-symbols-outlined" data-icon="more_vert">more_vert</span>
+</button>
+</div>
+</div>
+<!-- Placeholder/Empty State Aesthetic for more content -->
+<div class="bg-surface-container-low border-2 border-dashed border-outline-variant/30 rounded-[2rem] h-64 flex flex-col items-center justify-center text-center p-8">
+<div class="w-16 h-16 bg-white rounded-full flex items-center justify-center mb-4 ambient-shadow">
+<span class="material-symbols-outlined text-outline-variant text-3xl" data-icon="add_reaction">add_reaction</span>
+</div>
+<h4 class="font-bold text-on-surface-variant">¿Buscas segmentar mejor?</h4>
+<p class="text-sm text-on-surface-variant/60 max-w-xs mt-2">Crea una audiencia personalizada basada en el comportamiento de tus usuarios en el buscador.</p>
+<button class="mt-6 text-primary font-bold text-sm flex items-center space-x-2">
+<span>EXPLORAR AUDIENCIAS SMART</span>
+<span class="material-symbols-outlined text-sm" data-icon="arrow_forward">arrow_forward</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Global Floating Action Button (FAB) -->
+<button class="fixed bottom-10 right-10 w-16 h-16 bg-tertiary text-on-tertiary rounded-full shadow-2xl flex items-center justify-center hover:scale-110 active:scale-95 transition-all z-50">
+<span class="material-symbols-outlined text-3xl" data-icon="add">add</span>
+</button>
+</body></html>

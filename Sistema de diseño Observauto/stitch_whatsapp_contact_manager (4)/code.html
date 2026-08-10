@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+
+<html class="light" lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-tertiary-container": "#503d00",
+                    "on-tertiary-fixed-variant": "#594400",
+                    "on-error-container": "#93000a",
+                    "error-container": "#ffdad6",
+                    "on-primary-fixed-variant": "#27467b",
+                    "on-tertiary": "#ffffff",
+                    "outline-variant": "#c4c6d1",
+                    "inverse-surface": "#283044",
+                    "tertiary-container": "#d3a600",
+                    "outline": "#747780",
+                    "on-secondary": "#ffffff",
+                    "surface-container-lowest": "#ffffff",
+                    "on-primary-container": "#8ba8e4",
+                    "inverse-primary": "#acc7ff",
+                    "primary-container": "#1b3c71",
+                    "error": "#ba1a1a",
+                    "surface-variant": "#dae2fd",
+                    "surface": "#faf8ff",
+                    "on-primary": "#ffffff",
+                    "secondary-container": "#dd3020",
+                    "surface-dim": "#d2d9f4",
+                    "secondary-fixed-dim": "#ffb4a8",
+                    "tertiary": "#755b00",
+                    "secondary-fixed": "#ffdad4",
+                    "on-secondary-fixed-variant": "#930100",
+                    "on-tertiary-fixed": "#241a00",
+                    "inverse-on-surface": "#eef0ff",
+                    "tertiary-fixed-dim": "#f1c02b",
+                    "on-secondary-container": "#fffbff",
+                    "primary-fixed-dim": "#acc7ff",
+                    "surface-bright": "#faf8ff",
+                    "on-surface-variant": "#43474f",
+                    "on-background": "#131b2e",
+                    "primary-fixed": "#d7e2ff",
+                    "primary": "#002657",
+                    "surface-container-high": "#e2e7ff",
+                    "background": "#faf8ff",
+                    "surface-tint": "#405e95",
+                    "surface-container-low": "#f2f3ff",
+                    "secondary": "#b91007",
+                    "on-surface": "#131b2e",
+                    "tertiary-fixed": "#ffdf91",
+                    "on-secondary-fixed": "#410000",
+                    "surface-container-highest": "#dae2fd",
+                    "surface-container": "#eaedff",
+                    "on-primary-fixed": "#001a40",
+                    "on-error": "#ffffff"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "fontFamily": {
+                    "headline": ["Plus Jakarta Sans"],
+                    "display": ["Plus Jakarta Sans"],
+                    "body": ["Inter"],
+                    "label": ["Inter"]
+            }
+          }
+        }
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+        }
+        .ghost-border {
+            border: 1px solid rgba(196, 198, 209, 0.15);
+        }
+        .perspective-card {
+            perspective: 1000px;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-surface font-body selection:bg-primary-fixed-dim selection:text-primary">
+<!-- SideNavBar (Authority: JSON) -->
+<aside class="fixed left-0 top-0 h-full w-72 z-40 bg-slate-50/80 dark:bg-slate-950/80 backdrop-blur-2xl flex flex-col h-full p-6 space-y-2 flat no-border tonal-elevation font-['Inter'] text-sm font-medium">
+<div class="flex items-center gap-3 mb-10 px-2">
+<div class="w-10 h-10 rounded-xl bg-primary flex items-center justify-center text-white shadow-lg shadow-primary/20">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">speed</span>
+</div>
+<div>
+<h1 class="font-['Plus_Jakarta_Sans'] font-extrabold text-blue-900 dark:text-blue-400 text-lg leading-tight">Observauto</h1>
+<p class="text-[10px] text-slate-500 uppercase tracking-widest font-bold">Enterprise Fleet</p>
+</div>
+</div>
+<nav class="flex-1 space-y-1">
+<a class="flex items-center gap-3 px-4 py-3 text-slate-500 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800/50 rounded-xl hover:translate-x-1 transition-all duration-200" href="#">
+<span class="material-symbols-outlined">directions_car</span>
+<span>Fleet Overview</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-500 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800/50 rounded-xl hover:translate-x-1 transition-all duration-200" href="#">
+<span class="material-symbols-outlined">location_on</span>
+<span>Asset Tracking</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-500 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800/50 rounded-xl hover:translate-x-1 transition-all duration-200" href="#">
+<span class="material-symbols-outlined">build</span>
+<span>Maintenance</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-500 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800/50 rounded-xl hover:translate-x-1 transition-all duration-200" href="#">
+<span class="material-symbols-outlined">verified_user</span>
+<span>Compliance</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 bg-white dark:bg-blue-900/40 text-blue-900 dark:text-blue-100 shadow-sm rounded-xl hover:translate-x-1 transition-all duration-200" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">description</span>
+<span>Documentation</span>
+</a>
+</nav>
+<button class="w-full py-4 bg-gradient-to-r from-primary to-primary-container text-on-primary rounded-xl font-bold flex items-center justify-center gap-2 shadow-xl shadow-primary/10 hover:scale-[1.02] active:scale-[0.98] transition-all">
+<span class="material-symbols-outlined text-xl">add</span>
+<span>Add New Asset</span>
+</button>
+<div class="pt-6 border-t border-slate-200/50 mt-4 space-y-1">
+<a class="flex items-center gap-3 px-4 py-2 text-slate-500 hover:bg-slate-100 rounded-xl transition-all" href="#">
+<span class="material-symbols-outlined">help</span>
+<span>Help Center</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-2 text-slate-500 hover:bg-slate-100 rounded-xl transition-all" href="#">
+<span class="material-symbols-outlined text-secondary">logout</span>
+<span>Logout</span>
+</a>
+</div>
+</aside>
+<!-- Main Canvas -->
+<main class="ml-72 min-h-screen flex flex-col relative overflow-hidden">
+<!-- TopNavBar (Authority: JSON) -->
+<header class="fixed top-0 right-0 left-72 z-50 bg-white/70 dark:bg-slate-900/70 backdrop-blur-lg shadow-xl shadow-blue-900/5 border-none">
+<div class="flex justify-between items-center w-full px-8 py-4 max-w-screen-2xl mx-auto">
+<div class="flex items-center gap-8">
+<span class="text-xl font-bold tracking-tighter text-blue-900 dark:text-white font-headline">Observauto</span>
+<nav class="hidden md:flex items-center gap-6 font-['Plus_Jakarta_Sans'] font-medium text-sm tracking-tight">
+<a class="text-slate-500 dark:text-slate-400 hover:text-blue-800 dark:hover:text-blue-200 transition-colors py-1" href="#">Dashboard</a>
+<a class="text-slate-500 dark:text-slate-400 hover:text-blue-800 dark:hover:text-blue-200 transition-colors py-1" href="#">Inventory</a>
+<a class="text-slate-500 dark:text-slate-400 hover:text-blue-800 dark:hover:text-blue-200 transition-colors py-1" href="#">Analytics</a>
+<a class="text-blue-900 dark:text-white font-bold border-b-2 border-blue-900 dark:border-blue-400 pb-1" href="#">Reports</a>
+</nav>
+</div>
+<div class="flex items-center gap-4">
+<div class="relative group">
+<input class="bg-slate-100/50 dark:bg-slate-800/50 border-none rounded-full py-2 pl-4 pr-10 text-sm focus:ring-2 focus:ring-primary/20 w-64 transition-all group-hover:bg-slate-100" placeholder="Search resources..." type="text"/>
+<span class="material-symbols-outlined absolute right-3 top-1/2 -translate-y-1/2 text-slate-400">search</span>
+</div>
+<div class="flex items-center gap-2">
+<button class="p-2 rounded-full hover:bg-slate-50/80 dark:hover:bg-slate-800/80 transition-all duration-300 relative">
+<span class="material-symbols-outlined text-slate-600">notifications</span>
+<span class="absolute top-2 right-2 w-2 h-2 bg-secondary rounded-full"></span>
+</button>
+<button class="p-2 rounded-full hover:bg-slate-50/80 dark:hover:bg-slate-800/80 transition-all duration-300">
+<span class="material-symbols-outlined text-slate-600">settings</span>
+</button>
+</div>
+<div class="w-8 h-8 rounded-full overflow-hidden border-2 border-primary/10">
+<img alt="User profile" class="w-full h-full object-cover" data-alt="professional user avatar profile picture with a clean minimalist background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCmFNRPWzcncmJ0qIc_6BEtgX_S_Tl8X1hCIX-eV4Frjp861ojQ-IyZKi40umkWlOfMw5tFJYbi7X5rp1R_YO2LPPX22aH4mi2WZWmbAb9Wa7R1IKCrrFattbEARbAvTYE4slIFyi5aR-WHp3xKz-00ANsyYvvS-HR_0xIAxbotgwdiu30dG_g1mMuNJ7f0s8i5KRCrTpDXFe0Ij9VekMRMr4rM7D_lYsTUXIRzuyfoIyA7k2dRYeEw9jUPaz9TZ1kGH-pG5spr48Y"/>
+</div>
+</div>
+</div>
+</header>
+<!-- Content Body -->
+<section class="mt-20 p-12 flex-1 space-y-12 max-w-screen-xl mx-auto w-full">
+<!-- Hero Section / Interaction Focus -->
+<div class="grid grid-cols-12 gap-8 items-end">
+<div class="col-span-7">
+<span class="inline-block px-4 py-1.5 bg-primary-fixed text-primary rounded-full text-xs font-bold tracking-widest uppercase mb-6">Interaction States</span>
+<h2 class="text-6xl font-headline font-extrabold tracking-tighter text-on-background leading-[1.1]">
+                        Sistema de Diseño <br/><span class="text-surface-tint">Observauto Clarity</span>
+</h2>
+<p class="mt-6 text-xl text-on-surface-variant max-w-xl leading-relaxed">
+                        Exploración de estados dinámicos para el ecosistema de activos. Cada interacción está diseñada para proporcionar feedback táctil visual a través de gradientes atmosféricos.
+                    </p>
+</div>
+<div class="col-span-5 flex justify-end">
+<!-- Download Button - Interaction Target -->
+<button class="group relative px-10 py-6 bg-gradient-to-br from-primary to-primary-container text-white rounded-2xl font-headline font-bold text-lg shadow-2xl shadow-primary/30 transition-all duration-500 hover:scale-105 active:scale-95 overflow-hidden">
+<div class="absolute inset-0 bg-white/10 opacity-0 group-hover:opacity-100 transition-opacity"></div>
+<div class="absolute -inset-x-20 top-0 h-full w-20 bg-gradient-to-r from-transparent via-white/20 to-transparent skew-x-[-30deg] translate-x-[-200%] group-hover:translate-x-[500%] transition-transform duration-1000"></div>
+<span class="flex items-center gap-3 relative z-10">
+<span class="material-symbols-outlined text-2xl group-hover:translate-y-1 transition-transform">download_for_offline</span>
+                            Download Assets
+                        </span>
+</button>
+</div>
+</div>
+<!-- Bento Showcase Grid -->
+<div class="grid grid-cols-12 gap-6">
+<!-- Large Feature Card: Typography & Colors -->
+<div class="col-span-8 glass-panel ghost-border rounded-3xl p-8 flex flex-col justify-between min-h-[400px] overflow-hidden relative group">
+<div class="absolute top-0 right-0 w-64 h-64 bg-primary/5 rounded-full blur-3xl -mr-20 -mt-20 group-hover:bg-primary/10 transition-colors"></div>
+<div>
+<div class="flex justify-between items-start">
+<h3 class="text-3xl font-headline font-bold tracking-tight">Arquitectura Visual</h3>
+<span class="material-symbols-outlined text-slate-300 text-4xl">auto_awesome</span>
+</div>
+<div class="mt-12 flex gap-12">
+<div class="space-y-4">
+<p class="text-xs font-bold text-slate-400 tracking-[0.2em] uppercase">Paleta Principal</p>
+<div class="flex gap-3">
+<div class="w-16 h-24 bg-primary rounded-xl shadow-lg flex flex-col items-center justify-end p-2">
+<span class="text-[10px] text-white/60 font-mono">#002657</span>
+</div>
+<div class="w-16 h-24 bg-primary-container rounded-xl shadow-lg flex flex-col items-center justify-end p-2">
+<span class="text-[10px] text-white/60 font-mono">#1B3C71</span>
+</div>
+<div class="w-16 h-24 bg-surface-tint rounded-xl shadow-lg flex flex-col items-center justify-end p-2">
+<span class="text-[10px] text-white/60 font-mono">#405E95</span>
+</div>
+<div class="w-16 h-24 bg-secondary rounded-xl shadow-lg flex flex-col items-center justify-end p-2">
+<span class="text-[10px] text-white/60 font-mono">#B91007</span>
+</div>
+</div>
+</div>
+<div class="space-y-4">
+<p class="text-xs font-bold text-slate-400 tracking-[0.2em] uppercase">Tipografía</p>
+<div class="space-y-1">
+<p class="text-4xl font-headline font-extrabold tracking-tighter">Jakarta</p>
+<p class="text-xl font-body text-on-surface-variant">Inter Regular</p>
+</div>
+</div>
+</div>
+</div>
+<div class="mt-auto pt-8 flex items-center justify-between border-t border-slate-200/50">
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 rounded-full bg-slate-100 flex items-center justify-center">
+<span class="material-symbols-outlined text-slate-600">palette</span>
+</div>
+<p class="text-sm text-on-surface-variant">Tokens actualizados hace 2 horas</p>
+</div>
+<button class="text-primary font-bold text-sm hover:underline underline-offset-4 flex items-center gap-1 group">
+                            Full Palette Reference
+                            <span class="material-symbols-outlined group-hover:translate-x-1 transition-transform">arrow_forward</span>
+</button>
+</div>
+</div>
+<!-- Vertical Card: Components & Hover Demo -->
+<div class="col-span-4 bg-surface-container-low rounded-3xl p-8 flex flex-col space-y-8 ghost-border">
+<h3 class="text-xl font-headline font-bold">Interacciones</h3>
+<div class="space-y-4">
+<p class="text-xs font-bold text-slate-400 tracking-widest uppercase">Nav Hover State</p>
+<div class="bg-white/50 p-4 rounded-2xl space-y-4">
+<!-- Showcase items -->
+<div class="flex items-center justify-between p-3 rounded-xl hover:bg-white hover:shadow-md transition-all duration-300 cursor-pointer group">
+<span class="text-slate-500 group-hover:text-primary transition-colors font-medium">Dashboard</span>
+<span class="material-symbols-outlined opacity-0 group-hover:opacity-100 transition-opacity text-primary">circle</span>
+</div>
+<div class="flex items-center justify-between p-3 rounded-xl bg-primary text-white shadow-lg transition-all cursor-default">
+<span class="font-bold">Inventory Active</span>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+</div>
+</div>
+</div>
+<div class="mt-auto">
+<div class="p-6 rounded-2xl bg-white shadow-xl shadow-blue-900/5 flex flex-col gap-4">
+<div class="w-12 h-12 rounded-xl bg-secondary-container text-on-secondary-container flex items-center justify-center">
+<span class="material-symbols-outlined">warning</span>
+</div>
+<p class="font-bold">Error State Alert</p>
+<p class="text-sm text-on-surface-variant">Contrast ratio compliant for high accessibility standards.</p>
+</div>
+</div>
+</div>
+<!-- Grid Item: Glass Cards Demo -->
+<div class="col-span-6 glass-panel ghost-border rounded-3xl p-8 flex gap-6 items-center">
+<div class="w-32 h-32 rounded-2xl overflow-hidden shadow-2xl">
+<img alt="Tech grid" class="w-full h-full object-cover" data-alt="close-up of a futuristic glowing microchip circuit board with blue led lights and shallow depth of field" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCRB_6tyo2daTfpCboovgM83jq_zMD3avTDzDLU8DDF12wJHnANMukc_Q0_LQKDlN0sK83sdlOC5-S9NdAKzuMuDAhwIDzpMgKpHeoZDgWNaUO3IZ6jKpCYQxFQmmIpkelFi2s315nCZPs46jnmKJOSlZ-8sjCLaD_unr_7QICv2bsbz9BGR3cxFVFkMkBa7EqbfAz5ew_ajZHx7iceAEypBOnOrKdfUwok4_r3tLk-8U5EfQ_hT0Si2hSB7JCHrLeS6vDMDOx7bR4"/>
+</div>
+<div class="flex-1">
+<h4 class="font-headline font-bold text-lg">Translucidez Adaptativa</h4>
+<p class="text-sm text-on-surface-variant mt-2 leading-relaxed">
+                            Capas dinámicas de vidrio con desenfoque de 20px para separar el contenido sin perder el contexto espacial.
+                        </p>
+<div class="mt-4 flex gap-2">
+<span class="px-3 py-1 bg-surface-container rounded-full text-[10px] font-bold text-slate-500 uppercase tracking-tighter">Blur: 20px</span>
+<span class="px-3 py-1 bg-surface-container rounded-full text-[10px] font-bold text-slate-500 uppercase tracking-tighter">Opacity: 70%</span>
+</div>
+</div>
+</div>
+<!-- Grid Item: Iconography -->
+<div class="col-span-6 bg-primary text-white rounded-3xl p-8 relative overflow-hidden group">
+<div class="absolute bottom-0 right-0 opacity-10 translate-y-1/4 translate-x-1/4 group-hover:scale-110 transition-transform duration-700">
+<span class="material-symbols-outlined text-[200px]" style="font-variation-settings: 'FILL' 1;">token</span>
+</div>
+<div class="relative z-10 flex flex-col h-full justify-between">
+<div>
+<h4 class="font-headline font-bold text-2xl">Iconografía Unificada</h4>
+<p class="text-blue-100/70 mt-2 max-w-xs">
+                                Símbolos de Material Design optimizados para trazos de 1.5pt y rellenos variables.
+                            </p>
+</div>
+<div class="flex gap-6 mt-8">
+<div class="flex flex-col items-center gap-2">
+<div class="w-12 h-12 rounded-lg bg-white/10 flex items-center justify-center backdrop-blur-md">
+<span class="material-symbols-outlined">monitoring</span>
+</div>
+<span class="text-[10px] uppercase font-bold text-blue-200">Stats</span>
+</div>
+<div class="flex flex-col items-center gap-2">
+<div class="w-12 h-12 rounded-lg bg-white/10 flex items-center justify-center backdrop-blur-md">
+<span class="material-symbols-outlined">hub</span>
+</div>
+<span class="text-[10px] uppercase font-bold text-blue-200">Sync</span>
+</div>
+<div class="flex flex-col items-center gap-2">
+<div class="w-12 h-12 rounded-lg bg-white/10 flex items-center justify-center backdrop-blur-md">
+<span class="material-symbols-outlined">shield_with_heart</span>
+</div>
+<span class="text-[10px] uppercase font-bold text-blue-200">Safety</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Animated Footer -->
+<footer class="mt-auto w-full bg-slate-900 text-slate-400 p-12 relative overflow-hidden">
+<div class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-primary via-surface-tint to-secondary"></div>
+<div class="max-w-screen-xl mx-auto grid grid-cols-12 gap-12 relative z-10">
+<div class="col-span-4 space-y-6">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded bg-white/10 flex items-center justify-center">
+<span class="material-symbols-outlined text-white text-lg" style="font-variation-settings: 'FILL' 1;">speed</span>
+</div>
+<h5 class="text-white font-headline font-bold text-xl tracking-tight">Observauto</h5>
+</div>
+<p class="text-sm leading-relaxed">
+                        Definiendo el estándar de oro en la gestión de flotas empresariales. Tecnología, claridad y precisión en cada píxel.
+                    </p>
+<div class="flex gap-4">
+<a class="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center hover:bg-white/10 hover:text-white transition-all" href="#">
+<span class="material-symbols-outlined text-sm">public</span>
+</a>
+<a class="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center hover:bg-white/10 hover:text-white transition-all" href="#">
+<span class="material-symbols-outlined text-sm">mail</span>
+</a>
+<a class="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center hover:bg-white/10 hover:text-white transition-all" href="#">
+<span class="material-symbols-outlined text-sm">chat</span>
+</a>
+</div>
+</div>
+<div class="col-span-2 space-y-4">
+<h6 class="text-white font-bold text-xs uppercase tracking-widest">Recursos</h6>
+<ul class="space-y-3 text-sm">
+<li><a class="hover:text-white transition-colors" href="#">Guía de Marca</a></li>
+<li><a class="hover:text-white transition-colors" href="#">Componentes UI</a></li>
+<li><a class="hover:text-white transition-colors" href="#">Principios UX</a></li>
+<li><a class="hover:text-white transition-colors" href="#">Iconset</a></li>
+</ul>
+</div>
+<div class="col-span-2 space-y-4">
+<h6 class="text-white font-bold text-xs uppercase tracking-widest">Producto</h6>
+<ul class="space-y-3 text-sm">
+<li><a class="hover:text-white transition-colors" href="#">Inventory V2</a></li>
+<li><a class="hover:text-white transition-colors" href="#">Analytics Engine</a></li>
+<li><a class="hover:text-white transition-colors" href="#">Fleet Guard</a></li>
+<li><a class="hover:text-white transition-colors" href="#">Release Notes</a></li>
+</ul>
+</div>
+<div class="col-span-4 space-y-6 text-right">
+<h6 class="text-white font-bold text-xs uppercase tracking-widest">Estado del Sistema</h6>
+<div class="flex flex-col items-end gap-2">
+<div class="flex items-center gap-2 px-3 py-1 bg-emerald-500/10 text-emerald-500 rounded-full text-[10px] font-bold">
+<span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
+                            ALL SYSTEMS OPERATIONAL
+                        </div>
+<p class="text-xs">Versión del Sistema: 4.2.1-Stable</p>
+</div>
+<div class="pt-6">
+<p class="text-[10px] opacity-50">© 2024 Observauto Enterprise. All rights reserved.</p>
+</div>
+</div>
+</div>
+<!-- Background Decoration -->
+<div class="absolute -bottom-24 -left-24 w-96 h-96 bg-primary/20 rounded-full blur-[120px]"></div>
+</footer>
+</main>
+<!-- Contextual FAB (Hidden on documentation according to instructions, but placeholder for structure) -->
+<!-- Suppression Logic: Suppressed on Details/Documentation as per UX Goal -->
+</body></html>

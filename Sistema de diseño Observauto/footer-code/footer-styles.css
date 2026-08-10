@@ -1,0 +1,511 @@
+.oa-footer {
+  padding: 20px 0 0 !important;
+  /* FORZADO: 20px arriba, 0 abajo */
+  background: #fff;
+  border-top: 1px solid rgba(0, 0, 0, 0.05);
+  color: #1b2745;
+}
+
+.oa-footer__main {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1.2fr;
+  gap: 40px;
+  padding-bottom: 20px !important;
+  /* FORZADO: 20px abajo de las columnas */
+  margin: 0 !important;
+  /* FORZADO: Sin margen */
+}
+
+.oa-footer__col-brand img {
+  height: 32px;
+  margin-bottom: 8px !important;
+  /* FORZADO */
+  /* Reducido para compactar */
+  display: block;
+}
+
+.oa-footer__slogan {
+  font-size: 15px;
+  line-height: 1.5;
+  color: #444;
+}
+
+/* SLOGAN SLIDER STYLES */
+.observauto-slogan-wrapper {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  white-space: nowrap;
+  font-family: inherit;
+  font-size: 1.1em;
+  line-height: 1.2;
+}
+
+.slogan-static {
+  display: inline-block;
+}
+
+.slogan-dynamic-container {
+  display: inline-block;
+  position: relative;
+  height: 1.2em;
+  overflow: hidden;
+  margin: 0 4px;
+  /* Reduced to match natural word spacing */
+  text-align: left;
+  transition: width 0.3s ease;
+}
+
+.slogan-word {
+  display: block;
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  opacity: 0;
+  transform: translateY(100%);
+  transition: transform 0.5s cubic-bezier(0.2, 0, 0.2, 1), opacity 0.4s ease;
+}
+
+.slogan-word.active {
+  opacity: 1;
+  transform: translateY(0);
+  position: relative;
+  /* Takes up space for width measurement if needed */
+}
+
+.slogan-word.exit {
+  opacity: 0;
+  transform: translateY(-100%);
+}
+
+.oa-footer__title {
+  font-size: 13px;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: #1b2745;
+  margin-bottom: 18px;
+  letter-spacing: 0.05em;
+}
+
+.oa-footer__list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.oa-footer__list li {
+  margin-bottom: 10px;
+}
+
+.oa-footer__list a {
+  text-decoration: none;
+  color: #64748b;
+  font-size: 14px;
+  transition: color 0.2s;
+}
+
+.oa-footer__list a:hover {
+  color: var(--oa-red);
+}
+
+.oa-footer__bottom {
+  border-top: 1px solid rgba(0, 0, 0, 0.06);
+  padding: 20px 0 !important;
+  /* FORZADO: 20px arriba y abajo */
+  margin: 0 !important;
+  /* FORZADO: Sin margen */
+}
+
+.oa-footer__bottom-inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 12px;
+  color: #94a3b8;
+}
+
+.oa-footer__legal span {
+  margin-right: 20px;
+  font-weight: 600;
+}
+
+.oa-footer__legal a {
+  text-decoration: none;
+  color: inherit;
+  margin-right: 15px;
+  transition: color 0.2s;
+}
+
+.oa-footer__legal a:hover {
+  color: #1b2745;
+}
+
+/* Redes Sociales */
+.oa-footer__social {
+  display: flex;
+  gap: 12px;
+  margin-top: 8px !important;
+  /* FORZADO */
+  /* Reducido para compactar */
+}
+
+.oa-footer__social a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: #f1f5f9;
+  color: #64748b;
+  transition: all 0.3s ease;
+}
+
+.oa-footer__social a:hover {
+  background: var(--oa-red);
+  color: #fff;
+  transform: translateY(-2px);
+}
+
+.oa-footer__social svg {
+  width: 18px;
+  height: 18px;
+}
+
+/* Redes Sociales como Menú WP */
+.oa-footer__social-list {
+  display: flex;
+  flex-wrap: wrap;
+  /* Permite múltiples filas */
+  gap: 12px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  max-width: 180px;
+  /* 4 iconos x 36px + 3 gaps x 12px = 180px */
+}
+
+.oa-footer__social-list li {
+  margin: 0;
+  padding: 0;
+}
+
+.oa-footer__social-list a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: #f1f5f9;
+  color: #64748b;
+  transition: all 0.3s ease;
+  text-decoration: none;
+}
+
+.oa-footer__social-list a:hover {
+  background: var(--oa-red);
+  color: #fff;
+  transform: translateY(-2px);
+}
+
+.oa-footer__social-list .screen-reader-text {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
+}
+
+/* Brief "Quiénes Somos" */
+.oa-footer__brief {
+  font-size: 13px;
+  line-height: 1.6;
+  color: #64748b;
+  margin: 8px 0 !important;
+  /* FORZADO */
+  /* Reducido para compactar */
+  max-width: 280px;
+}
+
+/* Tags Cloud - Estilo Cápsula Compacto */
+.oa-footer__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 20px 0 !important;
+  /* FORZADO: 20px arriba y abajo */
+  border-top: 1px solid #eee !important;
+  /* RESTAURADO PARA DESKTOP */
+  margin: 0 !important;
+  /* FORZADO: Sin margen */
+}
+
+.oa-footer__tag {
+  display: inline-block;
+  padding: 4px 10px;
+  /* Más compacto */
+  font-size: 11px;
+  /* Más pequeño */
+  font-weight: 500;
+  color: #64748b;
+  background: #f8fafc;
+  border-radius: 12px;
+  /* Más redondeado - estilo cápsula */
+  text-decoration: none;
+  transition: all 0.2s ease;
+  border: 1px solid #e2e8f0;
+  line-height: 1.4;
+}
+
+.oa-footer__tag:hover {
+  background: var(--oa-red);
+  color: #fff;
+  border-color: var(--oa-red);
+  transform: translateY(-1px);
+}
+
+/* Acordeón Móvil */
+.oa-footer__accordion-trigger {
+  cursor: pointer;
+  user-select: none;
+  position: relative;
+  padding-right: 30px;
+  /* Espacio para el icono */
+}
+
+.oa-footer__accordion-icon {
+  position: absolute;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 20px;
+  font-weight: 300;
+  line-height: 1;
+  transition: transform 0.3s ease;
+  display: none;
+  /* Oculto por defecto en desktop */
+}
+
+/* Tablet y Móvil: Activar Acordeón */
+@media (max-width: 768px) {
+
+  /* FOOTER MÁS COMPACTO EN MÓVIL */
+  .oa-footer {
+    padding: 15px 0 0 !important;
+    /* Espacio superior: 15px */
+  }
+
+  .oa-footer__main {
+    grid-template-columns: 1fr;
+    gap: 0 !important;
+    padding-bottom: 0 !important;
+    /* Eliminamos el padding inferior aquí */
+  }
+
+  /* Columna de branding */
+  .oa-footer__col-brand {
+    padding-bottom: 15px !important;
+    /* Espacio antes de los acordeones */
+    border-bottom: none !important;
+    margin: 0 !important;
+  }
+
+  .oa-footer__col-brand img {
+    height: 28px !important;
+    margin-bottom: 8px !important;
+  }
+
+  .oa-footer__slogan {
+    font-size: 13px !important;
+    margin-bottom: 6px !important;
+  }
+
+  .oa-footer__brief {
+    font-size: 12px !important;
+    margin: 6px 0 !important;
+  }
+
+  .oa-footer__social-list {
+    margin-top: 6px !important;
+    margin-bottom: 0 !important;
+    /* Eliminamos margen extra */
+    justify-content: flex-start;
+  }
+
+  /* ACORDEONES: Espaciado uniforme de 15px (7.5px x 2) */
+  .oa-footer__col--accordion {
+    border-bottom: none !important;
+    border-top: 1px solid #f0f0f0 !important;
+    /* Una sola línea entre bloques */
+    padding: 12px 0 !important;
+    /* Padding equilibrado */
+    margin: 0 !important;
+  }
+
+  /* Menu 1 (primera tras marca) debe tener borde-top para separar de RRSS */
+  /* Pero opcional si se quiere EXACTO a la imagen superior */
+
+  .oa-footer__title {
+    font-size: 12px !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  .oa-footer__accordion-icon {
+    display: block;
+    font-size: 18px !important;
+  }
+
+  .oa-footer__accordion-content {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.3s ease;
+  }
+
+  .oa-footer__col--accordion.is-open .oa-footer__accordion-content {
+    max-height: 400px;
+    padding-top: 10px !important;
+    padding-bottom: 5px !important;
+  }
+
+  /* Etiquetas (Tags) */
+  .oa-footer__tags {
+    padding: 15px 0 !important;
+    /* Espaciado uniforme */
+    border-top: 1px solid #f0f0f0 !important;
+    /* Línea única tras Newsletters */
+    margin: 0 !important;
+  }
+
+  .oa-footer__tag {
+    font-size: 10px !important;
+    padding: 3px 8px !important;
+  }
+
+  .oa-footer__social-list a {
+    width: 32px !important;
+    /* Más pequeño */
+    height: 32px !important;
+  }
+
+  /* Tags más pequeños en móvil */
+  .oa-footer__tags {
+    padding: 12px 0 !important;
+    /* Reducido de 20px */
+  }
+
+  .oa-footer__tag {
+    font-size: 10px;
+    padding: 3px 8px;
+  }
+
+  /* Footer bottom más compacto */
+  .oa-footer__bottom {
+    padding: 12px 0 !important;
+    /* Reducido de 20px */
+  }
+
+  .oa-footer__bottom-inner {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+}
+
+
+
+/* Newsletter */
+.oa-footer__newsletter-text {
+  font-size: 13px;
+  color: #64748b;
+  margin-bottom: 12px;
+  line-height: 1.5;
+}
+
+.oa-footer__newsletter-form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.oa-footer__newsletter-input {
+  padding: 12px 16px;
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  border-radius: 6px;
+  font-size: 14px;
+  font-family: inherit;
+  transition: border-color 0.2s;
+  background: #fff;
+}
+
+.oa-footer__newsletter-input:focus {
+  outline: none;
+  border-color: var(--oa-red);
+}
+
+.oa-footer__newsletter-button {
+  padding: 12px 24px;
+  background: var(--oa-red);
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 600;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-family: inherit;
+}
+
+.oa-footer__newsletter-button:hover {
+  background: #b50102;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 8px rgba(215, 1, 2, 0.3);
+}
+
+/* Legal Menu (inline links) */
+.oa-footer__legal {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 0;
+}
+
+.oa-footer__legal-menu {
+  display: inline-flex;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  gap: 0;
+}
+
+.oa-footer__legal-menu li {
+  margin: 0;
+  padding: 0;
+}
+
+.oa-footer__legal-menu li a {
+  margin-right: 15px;
+}
+
+
+@media (max-width: 991px) {
+  .oa-footer__main {
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+  }
+}
+
+@media (max-width: 600px) {
+  .oa-footer__main {
+    grid-template-columns: 1fr;
+  }
+
+  .oa-footer__bottom-inner {
+    flex-direction: column;
+    gap: 15px;
